@@ -1,0 +1,8 @@
+- hosts: all
+  become: yes
+  tasks:
+    - name: Create directory
+      file:
+        path: /tmp/data
+        state: directory
+        mode: '0777'
