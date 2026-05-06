@@ -1,0 +1,17 @@
+---
+- hosts: web
+  user: ubuntu
+  become: yes
+  connection: ssh
+
+  tasks:
+    - name: To add list of users
+      user:
+        name: "{{ item }}"
+        state: present
+      with_items:
+        - prashant
+        - sachin_tendulkar
+        - vasco_d_gama
+        - parrot
+
